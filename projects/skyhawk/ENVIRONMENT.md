@@ -129,31 +129,29 @@ Purpose: Durable current architecture needed to continue Skyhawk.org work withou
 
 ### Runtime and Platform
 
-- Drupal core: 11.4.8
+- Drupal core: 11.4.14 (verified 2026-11-28)
 
-- PHP: 8.4.20
+- PHP: 8.4.28 (verified 2026-11-28)
 
 - Drush:
 
 - Composer: Composer version 2.9.4 2026-01-22 14:08:50
 
-- Drupal document root: /home/darwus/drupalbeta/web
+- Drupal document root: /home/n790725/drupalbeta/web (InMotion; verified 2026-11-28)
 
 - Database driver: mysql; server version: 11.4.11-MariaDB
 
-- Current Drupal DB-session isolation: REPEATABLE-READ
+- Current Drupal DB-session isolation: READ-COMMITTED (verified through the actual Drupal connection, 2026-11-28; zero base tables without a primary key, binary logging disabled at preflight).
+
+- Session configuration: `cookie_samesite: Lax` in sites/default/services.yml, verified Drupal container parameter 2026-11-28; authenticated HTTP status-report confirmation pending. Other existing session settings unchanged. Obsolete install_profile assignment removed from settings.php.
 
 - HTTP server header: server: LiteSpeed
 
 ### Command-Line Access
 
-- Normal command-line work occurs interactively at the A2 prompt.
+- Current production is InMotion, unprivileged account n790725. Established authorized M4 SSH route uses alias Inmotion. Run `vendor/bin/drush` directly from the production project root with `$HOME/.local/php84-shim` on PATH (verified 2026-11-28). The former A2 access instructions elsewhere in this reference are historical, not production connection instructions.
 
-- Canonical Pixel connection: ssh -p 22 darwus@[server address removed; use the A2 alias in the SSH config on Gene’s machines].
-
-- Windows command-line access uses the established SSH config host alias A2: interactive connection ssh -a A2; Windows file transfers use A2: as the remote host. Pixel access remains separate and uses the explicit host/user/port documented above.
-
-- Normal work leaves the A2 session open. Exit/reconnect is reserved for required local downloads such as verified database backups.
+- PHP CLI lint via the established wrapper returned segmentation fault (139) on 2026-11-28; do not claim lint success. Step B used approved exact-diff verification, Drupal bootstrap and HTTP checks instead.
 
 ### Themes and Asset Delivery
 
