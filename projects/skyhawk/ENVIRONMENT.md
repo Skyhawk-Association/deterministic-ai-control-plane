@@ -149,6 +149,8 @@ Purpose: Durable current architecture needed to continue Skyhawk.org work withou
 
 ### Command-Line Access
 
+- Web PHP-FPM OPcache: enable=1, revalidate_freq=60 (configuration and contact-form pickup independently verified 2026-11-29). Allow settings.php edits to reach the web up to 60 s later; confirm pickup using an uncacheable web response, then run drush cr AFTER that window, not immediately. Apply the same delayed cache-rebuild sequencing when editing settings.php/services.yml together; services.yml itself is not PHP opcode-cached. On rollback, restore, allow 75 s, then clear Drupal cache. Gene/Claude reported successful corrected HTML5 verification on 2026-11-29; see LOST-D status-report close-out.
+
 - Current production is InMotion, unprivileged account n790725. Established authorized M4 SSH route uses alias Inmotion. Run `vendor/bin/drush` directly from the production project root with `$HOME/.local/php84-shim` on PATH (verified 2026-11-28). The former A2 access instructions elsewhere in this reference are historical, not production connection instructions.
 
 - PHP CLI lint via the established wrapper returned segmentation fault (139) on 2026-11-28; do not claim lint success. Step B used approved exact-diff verification, Drupal bootstrap and HTTP checks instead.
