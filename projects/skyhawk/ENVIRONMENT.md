@@ -14,7 +14,7 @@
 
 - PHP version: 8.4.20 (binary: /opt/alt/php84/usr/bin/php)
 
-- Database: darwus_beta (MySQL/MariaDB)
+- Database: n790725_skyhawk (MariaDB, InMotion; verified 2026-11-29 UTC)
 
 - Public files: sites/default/files
 
@@ -139,11 +139,11 @@ Purpose: Durable current architecture needed to continue Skyhawk.org work withou
 
 - Drupal document root: /home/n790725/drupalbeta/web (InMotion; verified 2026-11-28)
 
-- Database driver: mysql; server version: 11.4.11-MariaDB
+- Database driver: mysql; server version: 10.11.19-MariaDB (verified via SELECT VERSION(), 2026-11-29 UTC)
 
 - Current Drupal DB-session isolation: READ-COMMITTED (verified through the actual Drupal connection, 2026-11-28; zero base tables without a primary key, binary logging disabled at preflight).
 
-- Session configuration: `cookie_samesite: Lax` in sites/default/services.yml, verified Drupal container parameter 2026-11-28; authenticated HTTP status-report confirmation pending. Other existing session settings unchanged. Obsolete install_profile assignment removed from settings.php.
+- Session configuration: `cookie_samesite: Lax` in sites/default/services.yml, verified Drupal container parameter 2026-11-28; authenticated status report supplied by Gene shows only Ban and HTML5 warnings; Step C removed deprecated sid_length and sid_bits_per_character, preserving other session settings. Obsolete install_profile assignment removed from settings.php.
 
 - HTTP server header: server: LiteSpeed
 
