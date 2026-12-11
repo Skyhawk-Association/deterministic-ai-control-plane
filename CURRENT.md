@@ -2,6 +2,7 @@
 
 ## Change Synopsis
 
+- 2026-12-10 (Gene decision, verbatim: "accepted"; authoritative/DACP_Operating_Controls_0.1.md): adds control C-29 (an OS update or production-host restart is not SUCCEEDED until the functional checker passes at baseline, after the change and after any reboot; failed checks keep it OPEN; diagnose read-only before repair) and regression fixture D34. Checker: dacp-private tools/postupdate-check/postupdate_check.sh v3. No new credentials or authority are implied.
 - 2026-11-02 (Gene decision, verbatim: "NO DRIVE"): Google Drive is not used by any executor for DACP work: no reading, writing, searching, sharing or checkpointing there. Git is the source for everything except secrets; private records go to Skyhawk-Association/dacp-private. Existing Drive files stay frozen provenance and are not consulted. No new credentials or authority are implied.
 - 2026-10-25 (Gene decision; authoritative/DACP_Operating_Controls_0.1.md): adds control C-28 (external-effect confirmation, verbatim handoffs) and regression fixture D33. Private DACP records (checkpoints, candidates) now live in the private repo Skyhawk-Association/dacp-private; Google Drive DACP records are frozen provenance. No new credentials or authority are implied.
 - 2026-10-18 (Gene direction; authoritative/DACP_Operating_Controls_0.1.md): adds control C-27 (read the project record before asking or recalling) and regression fixture D32. No new credentials or authority are implied.
