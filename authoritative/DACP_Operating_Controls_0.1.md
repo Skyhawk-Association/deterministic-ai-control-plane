@@ -2,13 +2,14 @@
 
 ## Change Synopsis
 
+- 2026-12-11: Extends C-02 and C-07 using the shared task record and evidence closure candidate. Adds D35. Gene decision, verbatim: “correct and promote and after promotion, tell me what's going to change.” No new credentials or execution authority are granted.
 - 2026-10-17: Creates the single Operating Controls file with 26 controls (C-01 to C-26) in groups A-G. Adds regression fixtures D30-D31. Does not change credentials, and records no new grant.
 - 2026-10-18: Adds C-27 (read the project record before asking or recalling) in group E and fixture D32. Does not change C-01 to C-26, credentials or authority. Gene direction 2026-10-18 23:06 Madrid.
 - 2026-10-25: Adds C-28 (external-effect confirmation and verbatim handoffs) in group G and fixture D33. Does not change C-01 to C-27, credentials or authority. Gene decision 2026-10-25 21:19 Madrid ("All" on the dacp-private candidate triage, item 12).
 - 2026-12-10: Adds C-29 (functional verification of OS updates and restarts) in group E and fixture D34. Does not change C-01 to C-28, credentials or authority. Gene decision 2026-12-10 20:29 ET ("accepted") on dacp-private candidate CAND-20261211T011000Z-postupdate-functional-verification.
 
 **Status:** ACTIVE NORMATIVE. Gene decision.
-**Authority:** Gene decision 2026-10-17 03:09 ET ("Single file and approval in toto"), approving the 26 controls he marked on 2026-10-17 (02:11, 02:17, 02:38 ET) as drafted in the review document of the same date. C-27 added by Gene direction 2026-10-18 23:06 Madrid. C-29 added by Gene decision 2026-12-10 20:29 ET.
+**Authority:** Gene decision 2026-10-17 03:09 ET ("Single file and approval in toto"), approving the 26 controls he marked on 2026-10-17 (02:11, 02:17, 02:38 ET) as drafted in the review document of the same date. C-27 added by Gene direction 2026-10-18 23:06 Madrid. C-29 added by Gene decision 2026-12-10 20:29 ET. C-02 and C-07 additions approved by Gene on 2026-12-11.
 **Refines, does not replace:** `authoritative/Project Instructions 0.7.txt`, `authoritative/DACP_Interim_Decision_Authority_0.3.md`, `authoritative/DACP_Application_Implementation_Authorization_0.7.md`, `docs/BOOTSTRAP_CONTRACT.md`, Heuristics H-017.
 **Enforcement level:** manual application at the CAR gate, same as D27-D29. No automatic runtime enforcement is claimed.
 **Language:** MUST / MUST NOT bind executors. GENE marks a decision only Gene makes.
@@ -16,9 +17,9 @@
 ## A. Endpoints
 
 - **C-01 Final endpoint governs.** The endpoint Gene states governs all work. At job start the executor MUST echo it in one line. If the design is open, the executor MUST ask and MUST NOT infer it from a sentence or paragraph. Test: first substantive reply restates the endpoint or asks one question.
-- **C-02 Interim endpoints.** The executor proposes interim endpoints; GENE approves each. Each has a written scope and pass condition before work continues past the first step.
+- **C-02 Interim endpoints.** The executor proposes interim endpoints; GENE approves each. Each has a written scope and pass condition before work continues past the first step. Before consequential execution, record the approved scope and each pass condition in the shared Git task record (dacp-private). Each condition has an ID, names its evidence source and the expected result. An existing standing approval can be cited. The reviewing executor challenges scope, pass conditions and evidence sources in one consolidated review before execution; material objections are resolved there. Once execution starts, a condition is reopened only when evidence shows it failed, the scope changed, or a new material risk was found, and the reason is recorded in Git.
 - **C-06 Discovered endpoints.** An endpoint discovered during work that changes route, risk, or completeness MUST be logged as OPEN. A job with an OPEN item MUST NOT be called complete unless Gene defers it.
-- **C-07 Completion levels.** Every completion claim states its level: component, end-to-end, or unverified. A bare "done" fails.
+- **C-07 Completion levels.** Every completion claim states its level: component, end-to-end, or unverified. A bare "done" fails. A completion claim must cite the observed result for every applicable pass condition by ID. Missing or failed evidence leaves the affected endpoint OPEN, with the gap named and the next action recorded, unless Gene explicitly defers it.
 
 ## B. Decision allocation
 
