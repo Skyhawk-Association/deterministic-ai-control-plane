@@ -2,6 +2,8 @@
 
 ## Change Synopsis
 
+- 2026-12-11 ET (Gene decision, verbatim: “rule approved.”): C-02 requires the exact paste-ready command in chat and an authorized, digest-verified launcher when a long script should be staged. C-07 requires direct executor retrieval and verification from approved private evidence. D35 now exercises the long-script handoff and transport failure. No new credentials or execution authority are granted.
+
 - 2026-12-11 (Gene decision, verbatim: “correct and promote and after promotion, tell me what's going to change.”): extends C-02 and C-07 to require a shared private Git task record before consequential execution, one consolidated pre-execution review, and observed result citations at closure. Adds D35 for the cross-executor handoff. No new credentials, access, or execution authority are granted.
 - 2026-12-10 (Gene decision, verbatim: "accepted"; authoritative/DACP_Operating_Controls_0.1.md): adds control C-29 (an OS update or production-host restart is not SUCCEEDED until the functional checker passes at baseline, after the change and after any reboot; failed checks keep it OPEN; diagnose read-only before repair) and regression fixture D34. Checker: dacp-private tools/postupdate-check/postupdate_check.sh v3. No new credentials or authority are implied.
 - 2026-11-02 (Gene decision, verbatim: "NO DRIVE"): Google Drive is not used by any executor for DACP work: no reading, writing, searching, sharing or checkpointing there. Git is the source for everything except secrets; private records go to Skyhawk-Association/dacp-private. Existing Drive files stay frozen provenance and are not consulted. No new credentials or authority are implied.
