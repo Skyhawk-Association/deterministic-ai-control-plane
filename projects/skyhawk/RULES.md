@@ -111,6 +111,15 @@ Do not create database backups for read-only work, routine cache rebuilds, harml
 
 The purpose is reliable rollback, not accumulation of backup files. KISS applies.
 
+### Gene-operated hosting script workflow
+
+Use this workflow when Gene runs a shell script on InMotion. It implements DACP C-02 and C-07. Other hosting providers use the same sequence with their recorded operator device, connection, privileges and evidence destinations.
+
+1. **Deliver the file.** The executor supplies the reviewed `.sh` as a downloadable file for Downloads on Gene's active device (Pixel, Envy or M4). The Envy is the operator machine for this InMotion workflow. If the file first lands on the Pixel or M4, use the authorized transfer route to place the same bytes in Envy Downloads. Check the filename and SHA-256 on the Envy before upload. The executor supplies the transfer instructions when the active device differs.
+2. **Upload from Envy PowerShell.** Use the recorded InMotion alias and `ConnectTimeout=20`. Provide the exact hash-checked SCP command and capture its exit status. Verify upload success before issuing the separate SSH invocation. Execute only the same digest-verified copy staged at the approved host path. Use the recorded privilege for each operation.
+3. **Prepare, download and verify.** From the Envy prompt, run the separate host preparation or backup command when required by the task. Download the named temporary artifacts and their server checksums to the approved Envy directory. Check the transfer exit code and compare locally computed SHA-256 with the server digest. Preserve the report. A failed transfer, mismatched digest or stale prerequisite stops apply.
+4. **Apply and verify.** Supply the exact apply command separately. Pass the Envy-verified digest when apply depends on the downloaded artifact. Follow the declared pass conditions, including any signed-in checks. The executor reads Envy verification reports directly where available. Read results not downloaded from approved private Git by task ID and verify their digests. Preserve the existing backup, cleanup, approval and evidence requirements.
+
 ### Personal Contact Privacy
 
 - Do not hard-code, duplicate, or publicly expose personal email
@@ -449,7 +458,7 @@ Near a usage limit. When Gene says a usage limit is near (for example 90 percent
 
 - No Drupal messenger()/status popups for Skyhawk custom forms. Form/action results render inline using the established PageMessageTrait pattern in skyhawk_site_fixes/src/Traits. The known skyhawk_gallery/PhotoContributionForm.php exception is not a pattern to copy and is not authorization for a side project.
 
-- Downloaded scripts are ZIP files rather than loose plain-text script downloads.
+- Gene-operated hosting scripts use a downloadable `.sh` as described in the [hosting script workflow](#gene-operated-hosting-script-workflow). This supersedes the ZIP-only rule for those scripts. Other script downloads remain subject to the existing ZIP rule.
 
 - For squadron work, follow the Squadron CMS (content type squadron; see LOST-D and the Environment Reference) rather than one-node patches. The earlier body-marker squadron template is superseded for new work (Gene, 2026-09-27).
 

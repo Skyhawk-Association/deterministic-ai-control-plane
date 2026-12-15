@@ -2,6 +2,8 @@
 
 ## Change Synopsis
 
+- 2026-12-15 ET (Gene direction): C-02 and C-07 standardize downloadable shell scripts, separate upload and execution, pre-apply artifact verification, and direct private Git evidence retrieval for Gene-operated hosting work. Skyhawk RULES gives the Envy/InMotion sequence. D35 covers device and transfer failures. No new credentials or execution authority are granted.
+
 - 2026-12-11 ET (Gene decision, verbatim: “rule approved.”): C-02 requires the exact paste-ready command in chat and an authorized, digest-verified launcher when a long script should be staged. C-07 requires direct executor retrieval and verification from approved private evidence. D35 now exercises the long-script handoff and transport failure. No new credentials or execution authority are granted.
 
 - 2026-12-11 (Gene decision, verbatim: “correct and promote and after promotion, tell me what's going to change.”): extends C-02 and C-07 to require a shared private Git task record before consequential execution, one consolidated pre-execution review, and observed result citations at closure. Adds D35 for the cross-executor handoff. No new credentials, access, or execution authority are granted.
