@@ -784,3 +784,14 @@ Scope: Skyhawk.org production on InMotion only. Initial authorization of the ful
 Completion means all six steps pass. Do not declare full maintenance complete at step 3 or 4. The existing nightly Mac archive and server `KEEP=1` schedule remain unchanged. No change to other site operations, systems, credentials or global DACP controls is implied.
 
 MEMORY USE RULE: Do not use conversation history, model memory, prior-chat recollection, shared/project memory, or any other stored conversational memory unless Gene explicitly asks for memory to be used in the current task. If Gene does not explicitly authorize memory use, do not consult, rely on, or cite it. Use the current Rules, germane references, verified live state, and current evidence instead.
+
+### Production-faithful script testing (promoted 2026-12-18 by Gene: "ok to promote"; from dacp-private candidates/CAND-20261218T230745Z-production-faithful-fixtures.md)
+
+Before a consequential script goes to Gene for a production host, its test fixture must:
+- (a) run as the production account's privilege level, never root;
+- (b) reproduce production file modes on every path the script writes, restores or deletes (e.g. read-only web/sites/default);
+- (c) push production-scale output (hundreds to thousands of lines) through every pipeline; under `set -o pipefail` nothing may pipe into an early-exit reader (`head`, `grep -q`) unless the producer's exit status is deliberately ignored;
+- (d) state before the run the exact version range any resolver may choose; an update called a security fix may not leave the minor version unbounded;
+- (e) exercise the failure and rollback path, not only success;
+- (f) run package managers and any step that writes served code under `umask 022`, and after any code change verify a served static asset (e.g. `/core/misc/drupal.js`) answers 200.
+Evidence: task dacp-private/tasks/20261218T222500Z-drupal-update.md (four live failures on 2026-12-18, each one these rules reproduce).
