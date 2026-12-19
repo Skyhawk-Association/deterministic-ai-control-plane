@@ -795,3 +795,12 @@ Before a consequential script goes to Gene for a production host, its test fixtu
 - (e) exercise the failure and rollback path, not only success;
 - (f) run package managers and any step that writes served code under `umask 022`, and after any code change verify a served static asset (e.g. `/core/misc/drupal.js`) answers 200.
 Evidence: task dacp-private/tasks/20261218T222500Z-drupal-update.md (four live failures on 2026-12-18, each one these rules reproduce).
+
+### Standing Drupal update (Gene 2026-12-18: "When I see an update, this is all we need to do. Period.")
+
+When Drupal shows an available or security update, run the standing script; nothing is edited between runs.
+- Script: dacp-private/drupal-update/drupal_update_standing_r1.sh (sha256 04ad98db0bfc6ba870c44d9ec5fd87bcde76ad9834f5abcf637bcbc3c5c08343), kept on the server as /root/drupal_update.sh.
+- Does: server-only database backup; bin/skyhawk-composer update (Composer update, drush updb, cr, 1 GB PHP memory from bin/php-ini); makes any code file the web server cannot read readable; exports configuration that Drupal's own updates change; checks /, /user/login, /core/misc/drupal.js and jQuery answer 200; records composer.lock in Git (finish); keeps one backup.
+- Core stays on the 11.5 long-term-support line (composer.json ~11.5.1). Moving to a later 11.x or 12.x is a separate, deliberate upgrade.
+- Run from the Envy:  ssh -o ConnectTimeout=20 -l root Inmotion 'SCRIPT_SHA256=04ad98db0bfc6ba870c44d9ec5fd87bcde76ad9834f5abcf637bcbc3c5c08343 bash /root/drupal_update.sh apply'
+- A FAIL line names the backup file to restore from; Claude handles any restore.
