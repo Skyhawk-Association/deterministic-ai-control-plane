@@ -140,6 +140,13 @@ Nextcloud
 
 Tailscale policy (USER-SUPPLIED, emails redacted): group:trusted -> everything; group:family -> NAS tcp:30041 (Immich), tcp:445 (SMB) and tcp:443 (Nextcloud, added 2026-11-06), plus internet exit; default SSH self-check kept. By IP, port 443 on the NAS tailnet address answers only for the MagicDNS name (Nextcloud); the TrueNAS UI does not answer there.
 
+## 2026-12-22 MANTEGNA thumb drive -> Immich (COMPLETE, Gene-run, results read by Claude)
+
+- Source: USB drive /dev/sdk1 (vfat, label MANTEGNA, 57.8 GB) on the NAS, mounted read-only at /tmp/usbphotos.
+- Upload: immich-cli container via systemd unit immichusb (scripts dacp-work\immich-usb-r2.ps1 / immich-usb-r2.sh, existing Mac key reused, root env file deleted after run). 10:16 ET exit 0: received 730, 667 new uploaded, 63 already present, album "USB MANTEGNA" created. Log /mnt/tank/general/immich-audit/usb-MANTEGNA-upload.log.
+- Drive check: 730 real media files + 730 macOS "._" sidecars (4 KB each, 2,998,272 bytes total; skipped by the uploader as hidden files) = the 1,460 counted. All 730 real files accounted for. Drive unmounted; safe to remove.
+- Lessons: the TrueNAS web shell and the PowerShell console both mangle long multi-line pastes; deliver scripts as files written to dacp-work and run with a fingerprint check. SSH was briefly refusing (port 22 closed) at 09:22, then running with no change made.
+
 ## Next sequence - status as of 2026-11-06
 
 | # | Item | Status |
