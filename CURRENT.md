@@ -2,6 +2,8 @@
 
 ## Change Synopsis
 
+- 2026-12-23 ET (Gene: “1 yes 2 yes”): revises Squadron Page Standard S1, S2, S6 and S12 in `projects/skyhawk/RULES.md`. Squadron pages share the opening, navigation and appearance, with the post-Snapshot order controlled by each approved content plan and Drupal Layout Builder. The standardized opening accommodates each unit's own material. No credentials, access, or execution authority are added.
+
 - 2026-12-23 ET (Gene: “Approve the runbook”): promotes the squadron build runbook and unit-specific zero-loss ledgers in `projects/skyhawk/RULES.md`. No credentials, access, or execution authority are added.
 
 - 2026-12-15 ET (Gene direction): C-02 and C-07 standardize downloadable shell scripts, separate upload and execution, pre-apply artifact verification, and direct private Git evidence retrieval for Gene-operated hosting work. Skyhawk RULES gives the Envy/InMotion sequence. D35 covers device and transfer failures. No new credentials or execution authority are granted.
