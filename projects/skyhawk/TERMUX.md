@@ -6,6 +6,13 @@
 
 ---
 
+## Current method: Pixel to InMotion (2026-12-25)
+
+- From the Termux prompt: `ssh -o ConnectTimeout=20 Inmotion '<command>'`. It lands as the site account. There is no root from Termux.
+- Script delivery and evidence to Git: RULES.md, "Scripts run from the Pixel (Termux), with evidence in Git".
+- No START/END script markers: RULES.md, same area.
+- The A2 instructions below are historical. A2 is no longer the production host.
+
 ## Confirmed Gotchas
 
 - Bash '!' history expansion mangles inline drush php:eval "..." strings containing !$variable syntax. Fix: write to a temp file and run via drush php:script instead of inline eval.

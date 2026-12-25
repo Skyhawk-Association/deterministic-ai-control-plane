@@ -803,6 +803,20 @@ Evidence (g, h): dacp-private/tasks/20261219T130500Z-home-carousel.md (home_punc
 
 Every server script is delivered in one message: the `.sh` file (revision number in the name) for Envy Downloads, then three single-line PowerShell boxes together - upload (scp), check, apply. The check and apply boxes each begin with `chmod 600 /root/<name>.sh &&` so either works first. Gene runs apply only after check ends `RESULT=PASS`. Read-only probes get upload + run boxes.
 
+### No START/END script markers (Gene 2026-12-02: "Ditch them"; recorded here 2026-12-25 at Gene's direction)
+
+Applies to every executor, ChatGPT and Claude. Do not put `>>> START SCRIPT`, `>>> END SCRIPT`, BEGIN/END or similar lines around code, in chat blocks or inside commands, in any syntax (`#` or `: '...'`). The code block already shows where code begins and ends, and a trailing marker was once typed into a password prompt. This supersedes decision "11a" (2026-10-25) and any executor-level instruction that still asks for the markers. The `# RULES + GERMANE REFERENCE READ` header inside saved script files is unchanged.
+
+### Scripts run from the Pixel (Termux), with evidence in Git (Gene 2026-12-25: "No way to print to git as with the envy? Dacp"; "add it somewhere toi can use it")
+
+Use this when Gene is on the Pixel. The Envy root route above is unchanged. Proven 2026-12-25 (dacp-private `tasks/20261225T201500Z-author-details-public.md`).
+
+1. **No root.** The Pixel reaches InMotion only as the site account, through its SSH entry `Inmotion`. Write the script to run as `n790725`. Work that needs root waits for the Envy.
+2. **Delivery.** Files cannot be saved to the Pixel from the chat app. Push the tested script to a temporary branch `delivery/<name>` of the private `skyhawk.org` repository. One command from Termux fetches it with `git fetch origin delivery/<name>` and `git show FETCH_HEAD:<file>`, checks its SHA-256 and runs it. Delete the delivery branch in the same command when the script is finished with. Never merge it.
+3. **Evidence.** The script publishes its own report as its last step, to branch `evidence` of the private `skyhawk.org` repository, path `evidence/<task-id>/<report>.txt`. Reuse `tools/site-evidence/site_evidence.sh` from dacp-private. The executor reads the report from Git. Gene replies "done"; he does not paste output unless the script prints `EVIDENCE=FAILED` or `EVIDENCE=BLOCKED`.
+4. **What may be published.** No secrets and no member personal data. The tool blocks obvious secrets and email addresses; the executor remains responsible for names, addresses and phone numbers.
+5. **Dropped connections.** A script that changes the site runs its work detached from the connection and offers a `status` mode, as in dacp-private `photo-guest-email/photo_guest_r2.sh`.
+
 ### Standing Drupal update (Gene 2026-12-18: "When I see an update, this is all we need to do. Period.")
 
 When Drupal shows an available or security update, run the standing script; nothing is edited between runs.
