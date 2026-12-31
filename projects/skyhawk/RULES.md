@@ -785,16 +785,17 @@ Completion means all six steps pass. Do not declare full maintenance complete at
 
 MEMORY USE RULE: Do not use conversation history, model memory, prior-chat recollection, shared/project memory, or any other stored conversational memory unless Gene explicitly asks for memory to be used in the current task. If Gene does not explicitly authorize memory use, do not consult, rely on, or cite it. Use the current Rules, germane references, verified live state, and current evidence instead.
 
-### Production-faithful script testing (promoted 2026-12-18 by Gene: "ok to promote"; from dacp-private candidates/CAND-20261218T230745Z-production-faithful-fixtures.md)
+### Server script procedure (Gene 2026-12-30 21:05 ET; replaces "Production-faithful script testing" of 2026-12-18, struck by Gene: "so strike it")
 
-Before a consequential script goes to Gene for a production host, its test fixture must:
-- (a) run as the production account's privilege level, never root;
-- (b) reproduce production file modes on every path the script writes, restores or deletes (e.g. read-only web/sites/default);
-- (c) push production-scale output (hundreds to thousands of lines) through every pipeline; under `set -o pipefail` nothing may pipe into an early-exit reader (`head`, `grep -q`) unless the producer's exit status is deliberately ignored;
+Gene, verbatim: "going forward, you write a script, toi corrects it, you write the corrected script and I run that. Your method is pure repeat of what we already have, an active an working drupal instance that is up to date. so strike it. what i do expect is syntactically correct code and not the missing parenthesis or assuming anything is other that what is on the live site."
+
+1. Claude writes the script. 2. ChatGPT corrects it once, all findings together. 3. Claude writes the corrected script. 4. Gene runs it.
+No fixtures, mock trees, site copies or test runs before delivery. Before delivery the code must parse (`bash -n`, `php -l`), and what it expects of the site must come from the live site (evidence reports, live reads), never from assumption.
+
+Coding rules kept from the struck section (they are about how the code is written, not about testing):
+- (c) under `set -o pipefail` nothing may pipe into an early-exit reader (`head`, `grep -q`) unless the producer's exit status is deliberately ignored;
 - (d) state before the run the exact version range any resolver may choose; an update called a security fix may not leave the minor version unbounded;
-- (e) exercise the failure and rollback path, not only success;
 - (f) run package managers and any step that writes served code under `umask 022`, and after any code change verify a served static asset (e.g. `/core/misc/drupal.js`) answers 200.
-Evidence: task dacp-private/tasks/20261218T222500Z-drupal-update.md (four live failures on 2026-12-18, each one these rules reproduce).
 - (g) (promoted 2026-12-19 by Gene: "1 yes"; from dacp-private candidates/CAND-20261219T181153Z-check-runs-apply-calls.md) run, in the script's check mode on production, every Drupal/PHP API call that its apply or undo step makes, against real entities on unsaved copies, so a wrong call fails check with nothing changed; an undo step may use only calls check has exercised. Where a module's API does not exist before the script installs it, the live-page verification right after the change is the guard and must trigger the automatic undo;
 - (h) after changing more than one PHP file, wait for the observable result of each changed class (or out-wait OPcache revalidation) before judging the page; a code marker in one file proves only that file is live.
 Evidence (g, h): dacp-private/tasks/20261219T130500Z-home-carousel.md (home_punch r1 apply 2026-12-19 18:08 UTC: setRevisionLog() does not exist, undo failed the same way; home_band r1 apply 18:40 UTC).
